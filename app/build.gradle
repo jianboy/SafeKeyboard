@@ -9,14 +9,18 @@ if (keystoreProperitiesFile.exists()) {
 }
 
 android {
+    namespace 'me.yoqi.android.safekeyboard'
     compileSdkVersion 33
     
     signingConfigs {
         release {
-            storeFile file(keystoreProperties['storeFile'])
-            keyAlias keystoreProperties['keyAlias']
-            keyPassword keystoreProperties['keyPassword']
-            storePassword keystoreProperties['storePassword']
+            def storePath = keystoreProperties['storeFile']
+            if (storePath != null && new File(storePath.toString()).exists()) {
+                storeFile file(storePath)
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                storePassword keystoreProperties['storePassword']
+            }
         }
     }
 
@@ -35,7 +39,9 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.release
+            if (signingConfigs.release.storeFile != null) {
+                signingConfig signingConfigs.release
+            }
             multiDexEnabled true
         }
     }
