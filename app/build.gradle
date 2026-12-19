@@ -28,8 +28,8 @@ android {
         applicationId "me.yoqi.android.safekeyboard"
         minSdkVersion 16
         targetSdkVersion 33
-        versionCode 10001
-        versionName "1.0.1"
+        versionCode 10002
+        versionName "1.0.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
